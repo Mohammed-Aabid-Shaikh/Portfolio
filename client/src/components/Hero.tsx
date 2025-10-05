@@ -1,11 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail, Twitter } from "lucide-react";
 import { socialLinks } from "@/data/portfolio";
 
 const iconMap: Record<string, any> = {
   Github,
   Linkedin,
   Mail,
+  Twitter,
 };
 
 export function Hero() {
