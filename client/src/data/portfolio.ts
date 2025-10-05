@@ -1,4 +1,4 @@
-import type { Skill, Project, Education, SocialLink } from "@shared/schema";
+import type { Skill, Project, Education, SocialLink, Testimonial } from "@shared/schema";
 
 export const skills: Skill[] = [
   { name: "JavaScript", category: "Languages", level: 90 },
@@ -237,6 +237,33 @@ export const socialLinks: SocialLink[] = [
   { platform: "LinkedIn", url: "https://linkedin.com/in/yourusername", icon: "Linkedin" },
   { platform: "Twitter", url: "https://twitter.com/yourusername", icon: "Twitter" },
   { platform: "Email", url: "mailto:your.email@example.com", icon: "Mail" },
+];
+
+export const testimonials: Testimonial[] = [
+  {
+    id: "1",
+    name: "Sarah Johnson",
+    role: "Project Manager",
+    company: "Tech Solutions Inc.",
+    content: "Working with this developer was an absolute pleasure. They delivered a high-quality e-commerce platform that exceeded our expectations. The attention to detail and commitment to best practices was impressive.",
+    rating: 5,
+  },
+  {
+    id: "2",
+    name: "Michael Chen",
+    role: "Senior Developer",
+    company: "Digital Innovations",
+    content: "Their technical skills and problem-solving abilities are outstanding. The task management app they built for our team has significantly improved our productivity. Highly recommended!",
+    rating: 5,
+  },
+  {
+    id: "3",
+    name: "Emily Rodriguez",
+    role: "CTO",
+    company: "StartUp Labs",
+    content: "A talented developer who truly understands modern web development. The chat application they developed has robust features and excellent performance. Great communication throughout the project.",
+    rating: 5,
+  },
 ];
 
 export const aboutText = `I'm a recent BCA graduate with a passion for creating elegant solutions to complex problems. My journey in computer applications has equipped me with a strong foundation in software development, database management, and web technologies.
