@@ -70,7 +70,7 @@ export function Projects() {
               </CardContent>
 
               <CardFooter className="gap-2 pt-4 border-t border-card-border">
-                {project.liveUrl && (
+                {project.liveUrl ? (
                   <Button
                     size="sm"
                     variant="outline"
@@ -81,14 +81,25 @@ export function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      data-testid={`button-live-${project.id}`}
+                      data-testid={`link-live-${project.id}`}
                     >
                       <ExternalLink className="w-4 h-4" />
                       Live Demo
                     </a>
                   </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="flex-1 gap-2"
+                    disabled
+                    data-testid={`button-live-disabled-${project.id}`}
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Coming Soon
+                  </Button>
                 )}
-                {project.githubUrl && (
+                {project.githubUrl ? (
                   <Button
                     size="sm"
                     variant="outline"
@@ -99,11 +110,22 @@ export function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      data-testid={`button-github-${project.id}`}
+                      data-testid={`link-github-${project.id}`}
                     >
                       <Github className="w-4 h-4" />
                       Code
                     </a>
+                  </Button>
+                ) : (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="flex-1 gap-2"
+                    disabled
+                    data-testid={`button-github-disabled-${project.id}`}
+                  >
+                    <Github className="w-4 h-4" />
+                    Private
                   </Button>
                 )}
               </CardFooter>

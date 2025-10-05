@@ -87,7 +87,7 @@ export function Hero() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    data-testid={`link-${link.platform.toLowerCase()}`}
+                    data-testid={`link-social-${link.platform.toLowerCase()}`}
                   >
                     <Button
                       size="icon"
