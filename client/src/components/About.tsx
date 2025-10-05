@@ -61,7 +61,7 @@ export function About() {
               return (
                 <StaggerItem key={index}>
                   <Card
-                    className="p-6 hover-elevate transition-all duration-300 hover:scale-105 h-full"
+                    className="p-6 hover-elevate transition-all duration-300 h-full"
                     data-testid={`card-highlight-${index}`}
                   >
                     <div className="space-y-3">

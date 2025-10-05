@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ReactNode } from "react";
+import { Slot } from "@radix-ui/react-slot";
 
 interface FadeInProps {
   children: ReactNode;
@@ -7,6 +8,7 @@ interface FadeInProps {
   duration?: number;
   direction?: "up" | "down" | "left" | "right" | "none";
   className?: string;
+  asChild?: boolean;
 }
 
 export function FadeIn({ 
@@ -14,7 +16,8 @@ export function FadeIn({
   delay = 0, 
   duration = 0.5, 
   direction = "up",
-  className = ""
+  className = "",
+  asChild = false
 }: FadeInProps) {
   const directions = {
     up: { y: 40, x: 0 },
@@ -24,8 +27,10 @@ export function FadeIn({
     none: { y: 0, x: 0 }
   };
 
+  const MotionComponent = asChild ? motion.create(Slot) : motion.div;
+
   return (
-    <motion.div
+    <MotionComponent
       initial={{ 
         opacity: 0, 
         ...directions[direction]
@@ -44,6 +49,6 @@ export function FadeIn({
       className={className}
     >
       {children}
-    </motion.div>
+    </MotionComponent>
   );
 }

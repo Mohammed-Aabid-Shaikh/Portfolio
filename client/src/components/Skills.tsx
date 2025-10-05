@@ -28,22 +28,21 @@ export function Skills() {
         </FadeIn>
 
         <div className="space-y-8">
-          <FadeIn direction="up" delay={0.2}>
-            <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                size="sm"
-                variant={selectedCategory === category ? "default" : "outline"}
-                onClick={() => setSelectedCategory(category)}
-                data-testid={`button-filter-${category.toLowerCase()}`}
-                className="font-mono text-xs"
-              >
-                {category}
-              </Button>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category, index) => (
+              <FadeIn key={category} delay={0.2 + index * 0.05} asChild>
+                <Button
+                  size="sm"
+                  variant={selectedCategory === category ? "default" : "outline"}
+                  onClick={() => setSelectedCategory(category)}
+                  data-testid={`button-filter-${category.toLowerCase()}`}
+                  className="font-mono text-xs"
+                >
+                  {category}
+                </Button>
+              </FadeIn>
             ))}
-            </div>
-          </FadeIn>
+          </div>
 
           <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
             {filteredSkills.map((skill, index) => (
@@ -59,7 +58,7 @@ export function Skills() {
                     {skill.name}
                   </Badge>
                   {skill.level && (
-                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                       <div className="bg-popover border border-popover-border rounded-full px-3 py-1 shadow-lg">
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">

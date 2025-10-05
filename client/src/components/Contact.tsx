@@ -11,6 +11,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { insertContactMessageSchema, type InsertContactMessage } from "@shared/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 
 const iconMap: Record<string, any> = {
   Github,
@@ -58,54 +60,60 @@ export function Contact() {
   return (
     <section id="contact" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="space-y-4 mb-16">
-          <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
-            Get In Touch
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
-          <p className="text-lg text-muted-foreground max-w-2xl">
-            I'm always open to new opportunities and interesting projects. 
-            Feel free to reach out if you'd like to connect!
-          </p>
-        </div>
+        <FadeIn direction="up">
+          <div className="space-y-4 mb-16">
+            <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
+              Get In Touch
+            </h2>
+            <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              I'm always open to new opportunities and interesting projects. 
+              Feel free to reach out if you'd like to connect!
+            </p>
+          </div>
+        </FadeIn>
 
         <div className="grid md:grid-cols-2 gap-12">
           <div className="space-y-8">
-            <div>
-              <h3 className="font-semibold text-xl mb-4">Connect with me</h3>
-              <div className="grid sm:grid-cols-2 gap-4">
-                {socialLinks.map((link) => {
-                  const Icon = iconMap[link.icon];
-                  return (
-                    <a
-                      key={link.platform}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-testid={`link-social-${link.platform.toLowerCase()}`}
-                    >
-                      <Card className="p-4 hover-elevate transition-all duration-300 hover:scale-105 cursor-pointer">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 text-primary" />
-                          </div>
-                          <div>
-                            <p className="font-semibold text-sm">{link.platform}</p>
-                            <p className="text-xs text-muted-foreground">
-                              {link.platform === "Email" ? "Send email" : `Follow on ${link.platform}`}
-                            </p>
-                          </div>
-                        </div>
-                      </Card>
-                    </a>
-                  );
-                })}
+            <FadeIn direction="left" delay={0.2}>
+              <div>
+                <h3 className="font-semibold text-xl mb-4">Connect with me</h3>
+                <StaggerContainer className="grid sm:grid-cols-2 gap-4">
+                  {socialLinks.map((link) => {
+                    const Icon = iconMap[link.icon];
+                    return (
+                      <StaggerItem key={link.platform}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-testid={`link-social-${link.platform.toLowerCase()}`}
+                        >
+                          <Card className="p-4 hover-elevate transition-all duration-300 cursor-pointer h-full">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <Icon className="w-5 h-5 text-primary" />
+                              </div>
+                              <div>
+                                <p className="font-semibold text-sm">{link.platform}</p>
+                                <p className="text-xs text-muted-foreground">
+                                  {link.platform === "Email" ? "Send email" : `Follow on ${link.platform}`}
+                                </p>
+                              </div>
+                            </div>
+                          </Card>
+                        </a>
+                      </StaggerItem>
+                    );
+                  })}
+                </StaggerContainer>
               </div>
-            </div>
+            </FadeIn>
 
-            <div className="space-y-4">
-              <h3 className="font-semibold text-xl">Quick Facts</h3>
-              <Card className="p-6">
+            <FadeIn direction="left" delay={0.3}>
+              <div className="space-y-4">
+                <h3 className="font-semibold text-xl">Quick Facts</h3>
+                <Card className="p-6">
                 <dl className="space-y-3">
                   <div>
                     <dt className="text-sm text-muted-foreground">Location</dt>
@@ -124,10 +132,12 @@ export function Contact() {
                   </div>
                 </dl>
               </Card>
-            </div>
+              </div>
+            </FadeIn>
           </div>
 
-          <Card className="p-8">
+          <FadeIn direction="right" delay={0.2}>
+            <Card className="p-8">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
@@ -205,7 +215,8 @@ export function Contact() {
                 </Button>
               </form>
             </Form>
-          </Card>
+            </Card>
+          </FadeIn>
         </div>
       </div>
     </section>
