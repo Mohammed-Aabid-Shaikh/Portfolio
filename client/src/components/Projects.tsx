@@ -4,28 +4,32 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, Star, ArrowRight } from "lucide-react";
 import { projects } from "@/data/portfolio";
 import { Link } from "wouter";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 
 export function Projects() {
   return (
     <section id="projects" className="py-24 md:py-32">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="space-y-4 mb-16">
-          <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
-            Featured Projects
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
-          <p className="text-lg text-muted-foreground max-w-2xl">
-            A collection of projects showcasing my skills in web development, database design, and problem-solving.
-          </p>
-        </div>
+        <FadeIn direction="up">
+          <div className="space-y-4 mb-16">
+            <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
+              Featured Projects
+            </h2>
+            <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
+            <p className="text-lg text-muted-foreground max-w-2xl">
+              A collection of projects showcasing my skills in web development, database design, and problem-solving.
+            </p>
+          </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, index) => (
-            <Card
-              key={project.id}
-              className="flex flex-col hover-elevate transition-all duration-300 hover:scale-105 overflow-hidden group"
-              data-testid={`card-project-${project.id}`}
-            >
+            <StaggerItem key={project.id}>
+              <Card
+                className="flex flex-col hover-elevate transition-all duration-300 hover:scale-105 overflow-hidden group h-full"
+                data-testid={`card-project-${project.id}`}
+              >
               <Link href={`/project/${project.id}`} className="flex-1 flex flex-col">
                 <div className="h-48 bg-gradient-to-br from-primary/20 to-accent/20 relative overflow-hidden cursor-pointer">
                   <div
@@ -129,9 +133,10 @@ export function Projects() {
                   </Button>
                 )}
               </CardFooter>
-            </Card>
+              </Card>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

@@ -2,25 +2,29 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap, MapPin, Calendar, Award } from "lucide-react";
 import { education } from "@/data/portfolio";
+import { FadeIn } from "@/components/animations/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerContainer";
 
 export function Education() {
   return (
     <section id="education" className="py-24 md:py-32 bg-muted/30">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="space-y-4 mb-16">
-          <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
-            Education
-          </h2>
-          <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
-        </div>
+        <FadeIn direction="up">
+          <div className="space-y-4 mb-16">
+            <h2 className="font-serif font-semibold text-3xl md:text-4xl tracking-tight">
+              Education
+            </h2>
+            <div className="h-1 w-20 bg-gradient-to-r from-primary to-transparent rounded-full" />
+          </div>
+        </FadeIn>
 
-        <div className="max-w-4xl mx-auto space-y-8">
+        <StaggerContainer className="max-w-4xl mx-auto space-y-8">
           {education.map((edu, index) => (
-            <Card
-              key={index}
-              className="p-8 hover-elevate transition-all duration-300"
-              data-testid={`card-education-${index}`}
-            >
+            <StaggerItem key={index}>
+              <Card
+                className="p-8 hover-elevate transition-all duration-300"
+                data-testid={`card-education-${index}`}
+              >
               <div className="flex flex-col md:flex-row gap-8">
                 <div className="flex-shrink-0">
                   <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
@@ -78,9 +82,10 @@ export function Education() {
                   )}
                 </div>
               </div>
-            </Card>
+              </Card>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
