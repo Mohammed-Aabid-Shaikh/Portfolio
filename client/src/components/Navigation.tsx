@@ -47,7 +47,11 @@ export function Navigation() {
             className="font-serif font-bold text-xl tracking-tight hover-elevate active-elevate-2 px-3 py-1.5 rounded-md transition-transform"
             data-testid="link-home"
           >
+<<<<<<< HEAD
             Mo.Aabid Shaikh
+=======
+            Portfolio
+>>>>>>> e9d2483256fce54c692d917645b62d828dedfaec
           </button>
 
           <div className="hidden md:flex items-center gap-1">

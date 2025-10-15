@@ -22,8 +22,13 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10 opacity-50" />
+<<<<<<< HEAD
 
       <div
+=======
+      
+      <div 
+>>>>>>> e9d2483256fce54c692d917645b62d828dedfaec
         className="absolute inset-0 opacity-[0.02]"
         style={{
           backgroundImage: `radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)`,
@@ -58,7 +63,11 @@ export function Hero() {
 
               <FadeIn delay={0.3}>
                 <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
+<<<<<<< HEAD
                   Passionate about building elegant web applications that solve real-world problems.
+=======
+                  Passionate about building elegant web applications that solve real-world problems. 
+>>>>>>> e9d2483256fce54c692d917645b62d828dedfaec
                   Specializing in full-stack development with modern technologies.
                 </p>
               </FadeIn>
@@ -78,6 +87,7 @@ export function Hero() {
               </FadeIn>
 
               <FadeIn delay={0.45} asChild>
+<<<<<<< HEAD
                 <a href="/resume.pdf" download="Aabid_Shaikh_Resume.pdf">
                   <Button
                     size="lg"
@@ -89,6 +99,17 @@ export function Hero() {
                     Download Resume
                   </Button>
                 </a>
+=======
+                <Button
+                  size="lg"
+                  variant="outline"
+                  data-testid="button-resume"
+                  className="gap-2"
+                >
+                  <Download className="w-4 h-4" />
+                  Download Resume
+                </Button>
+>>>>>>> e9d2483256fce54c692d917645b62d828dedfaec
               </FadeIn>
             </div>
 
@@ -125,6 +146,7 @@ export function Hero() {
                 <div className="relative w-full h-full bg-card rounded-2xl border border-card-border flex items-center justify-center overflow-hidden">
                   <div className="text-center space-y-4 p-8">
                     <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+<<<<<<< HEAD
                       <img
                         src="/profile.png"
                         alt="Profile"
@@ -134,6 +156,13 @@ export function Hero() {
                     <div className="space-y-2">
                       <p className="font-mono text-sm text-muted-foreground">Hi, I'm</p>
                       <p className="font-serif font-bold text-xl">Shaikh Mohammed Aabid</p>
+=======
+                      <span className="text-5xl font-bold text-primary-foreground">BC</span>
+                    </div>
+                    <div className="space-y-2">
+                      <p className="font-mono text-sm text-muted-foreground">Bachelor of</p>
+                      <p className="font-serif font-bold text-xl">Computer Applications</p>
+>>>>>>> e9d2483256fce54c692d917645b62d828dedfaec
                     </div>
                   </div>
                 </div>
